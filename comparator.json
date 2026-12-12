@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["WOWII389a.conjecture389a_floor_false"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

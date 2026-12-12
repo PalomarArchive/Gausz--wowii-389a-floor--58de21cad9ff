@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II, Conjecture 389a (floor variant) is false"
+  description: >-
+    Graffiti.pc Conjecture 389a (E. DeLaViña, Written on the Wall II) asserts that every
+    connected graph G on n > 2 vertices satisfies gamma_2(G) <= |M| (q + |A_2|) - 1, where
+    gamma_2 is the 2-domination number, |M| the largest multiplicity in the degree sequence,
+    q the first quartile of the degree sequence and A_2 the set of vertices of degree at most
+    two. With the first quartile taken as d_k, k = max(1, floor(n/4)) (the floor variant
+    recorded in the Google DeepMind formal-conjectures repository as
+    conjecture389a.variants.floor), the conjecture is false. The counterexample is an
+    11-vertex connected graph (graph6 J??FFfwt{__) with degree sequence
+    1, 1, 3, 3, 4, 4, 5, 5, 6, 6, 8, for which the right-hand side is 5 while gamma_2 = 6.
+    The lower bound gamma_2 >= 6 is checked by kernel decision over all vertex subsets.
+  authors: ["Juan Oliver"]
+  responsible_maintainers: ["Juan Oliver"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc), Conjecture 389"
+    authors: ["Ermelinda DeLaViña"]
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "web post"
+    location: "Conjecture 389"
+    relationship: "other"
+    note: "This development refutes the floor variant of the conjecture."
+    author_endorsement: "not-contacted"
+  - title: "google-deepmind/formal-conjectures: WrittenOnTheWallII/GraphConjecture389a.lean"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture389a.lean"
+    type: "web post"
+    location: "conjecture389a.variants.floor"
+    relationship: "other"
+    note: >-
+      Formal statement of the floor variant refuted here; the definitions in Challenge.lean
+      copy the corresponding repository definitions so that only Mathlib is imported.
+      Issue: https://github.com/google-deepmind/formal-conjectures/issues/10188
+    author_endorsement: "n/a"
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C07"]
+
+status:
+  scope: "Formal refutation of one variant of a single conjecture via an explicit counterexample."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "WOWII389a.conjecture389a_floor_false"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "copilot"
+      models: ["claude-opus-5-5"]
+      framework: "Claude (claude.ai)"
+      tool_setup: >-
+        Python and C brute-force search over McKay's catalogues of connected graphs and their
+        one-vertex extensions to find the witness; Lean proof drafted with the model and
+        checked locally with lake build.
+      prompting_notes: >-
+        The human author ran the searches on his own computer and directed the work; the
+        model wrote search code and the Lean proof.
+  notes: "The witness was found by exhaustive search; the Lean proof is a direct verification of it."
+
+fidelity:
+  divergences: >-
+    The source does not specify how the first quartile is rounded; this refutes only the
+    floor convention q = d_k with k = max(1, floor(n/4)). Definitions are copied from the
+    formal-conjectures repository so that the Challenge imports only Mathlib.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The witness was checked by an independent brute-force script and, per the review of
+    google-deepmind/formal-conjectures PR 10203, independently by a repository contributor.
+
+alignment:
+  namespace: "WOWII389a"
+  statements:
+    - source: "Written on the Wall II, Conjecture 389 (floor variant)"
+      lean: "WOWII389a.conjecture389a_floor_false"
+      module: "Challenge"
+      status: "proved"
+      note: "Negation of the floor variant."
+
+acknowledgements: "Graph catalogues by Brendan McKay; Lean proof drafted with Claude (Anthropic)."
