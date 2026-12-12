@@ -19,23 +19,33 @@ project:
   license: "Apache-2.0"
 
 sources:
+  - title: "WOWII 389a (variants.floor) is false: 11-vertex counterexample (formal-conjectures issue 10188)"
+    authors: ["Juan Oliver"]
+    id: "https://github.com/google-deepmind/formal-conjectures/issues/10188"
+    type: "web discussion"
+    location: "Issue 10188"
+    relationship: "formalizes"
+    note: >-
+      The counterexample (graph6 J??FFfwt{__) and the exhaustive search showing that no
+      counterexample exists on at most 10 vertices were first reported in this issue by the
+      same author; this development formally verifies the counterexample.
+    author_endorsement: "participated"
   - title: "Written on the Wall II (Conjectures of Graffiti.pc), Conjecture 389"
     authors: ["Ermelinda DeLaViña"]
     id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
-    type: "web post"
+    type: "other"
     location: "Conjecture 389"
-    relationship: "other"
-    note: "This development refutes the floor variant of the conjecture."
+    relationship: "background"
+    note: "Source of the conjecture whose floor variant is refuted here."
     author_endorsement: "not-contacted"
   - title: "google-deepmind/formal-conjectures: WrittenOnTheWallII/GraphConjecture389a.lean"
     id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture389a.lean"
-    type: "web post"
+    type: "other"
     location: "conjecture389a.variants.floor"
-    relationship: "other"
+    relationship: "background"
     note: >-
       Formal statement of the floor variant refuted here; the definitions in Challenge.lean
       copy the corresponding repository definitions so that only Mathlib is imported.
-      Issue: https://github.com/google-deepmind/formal-conjectures/issues/10188
     author_endorsement: "n/a"
 
 related_formalizations: []
